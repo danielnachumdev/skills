@@ -1,6 +1,7 @@
 """Start and stop an isolated demo stack declared by the repo profile."""
 
 import json
+import os
 import shutil
 import time
 from pathlib import Path
@@ -40,6 +41,8 @@ class DemoStack:
         self._reset()
         values = self._base_values(ports)
         self._prepare(values)
+        if (self.spec.get("seed") or {}).get("when") == "before_start":
+            self._seed(values, flags)
         return self._launch(values, flags)
 
     def down(self) -> None:
@@ -64,7 +67,11 @@ class DemoStack:
         self.meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         try:
             self._wait_ready(values)
-            self._seed(values, flags)
+            if (self.spec.get("seed") or {}).get("when") != "before_start":
+                self._seed(values, flags)
+            elif flags:
+                for flag in flags:
+                    self._apply_flag(flag, values)
             self._write_state(values)
         except BaseException:
             self.down()
@@ -92,7 +99,15 @@ class DemoStack:
             values["api_url"] = values["web_url"]
         if self.spec.get("db"):
             values["db"] = Placeholders().expand(str(self.spec["db"]), values)
+        values["email"] = self._email()
         return values
+
+    def _email(self) -> str:
+        auth = self.profile.section("auth")
+        env_name = auth.get("email_env")
+        if env_name and os.environ.get(str(env_name)):
+            return os.environ[str(env_name)]
+        return str(auth.get("email_default") or "")
 
     def _ports(self, requested: dict) -> dict:
         declared = self.spec.get("ports") or {}

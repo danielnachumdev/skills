@@ -103,6 +103,7 @@ stack:
       env:
         VITE_API_PROXY: "{api_url}"
   seed:
+    when: after_ready
     command: [python3, scripts/seed_demo.py]
     env:
       EXAMPLE_API_URL: "{api_url}"
@@ -118,6 +119,8 @@ Placeholders available while the stack starts: `code_root`, `feature_root`, `dem
 Relative command paths resolve in the revision being served, then in the feature checkout. That lets a before worktree reuse the feature profile and seed adapter when the older revision does not have them yet.
 
 `refuse_home: .raft` refuses a demo home that resolves to `~/.raft`.
+
+`seed.when` is `after_ready` (default) for an API seeder, or `before_start` when the server reads a home directory that must already exist.
 
 `stack.state.lookup` can fill `state.json` from a local JSON API after the processes are healthy.
 
