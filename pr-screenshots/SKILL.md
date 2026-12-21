@@ -31,6 +31,18 @@ Attach into the PR **description** Proof section with the skill `attach`
 command (`gh pr edit --attach`). Never use `gh pr comment --attach` for
 Proof screenshots.
 
+Prefer a Proof table, with Before in the left column and After in the right
+column. Use one row per surface, theme, and layout. When a surface is new
+and has no before shot, put `—` in the Before cell.
+
+| Before | After |
+| --- | --- |
+| ![Before — settings light](before-url) | ![After — settings light](after-url) |
+| — | ![After — onboarding light](after-url) |
+
+`attach` writes one image per line. After it finishes, rewrite the Proof
+section into this table with the uploaded `user-attachments` URLs.
+
 ## CLI
 
 After `capa install`, from the consumer repo root:
