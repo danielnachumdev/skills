@@ -11,6 +11,7 @@ Each skill is a directory at the repo root with a `SKILL.md` (YAML frontmatter +
 | [`async`](async/) | Offload the current task to a background Task subagent so the main chat stays free |
 | [`triage-board`](triage-board/) | Batch many decisions via a local web UI (`scripts/` example board; `references/` write-up) |
 | [`writing-python`](writing-python/) | Conventions for writing and refactoring Python (SRP, strategy/gateway layout, clean imports) |
+| [`pr-screenshots`](pr-screenshots/) | Profile-driven light/dark UI PR Proof screenshots, demo stacks, and PR-body attach |
 
 ## Install
 
@@ -21,6 +22,7 @@ mkdir -p ~/.cursor/skills
 ln -sfn /path/to/skills/async ~/.cursor/skills/async
 ln -sfn /path/to/skills/triage-board ~/.cursor/skills/triage-board
 ln -sfn /path/to/skills/writing-python ~/.cursor/skills/writing-python
+ln -sfn /path/to/skills/pr-screenshots ~/.cursor/skills/pr-screenshots
 ```
 
 Or copy instead of symlink if you prefer a snapshot. Restart or refresh the agent session if a newly linked skill does not appear.

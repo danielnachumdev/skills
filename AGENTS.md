@@ -9,7 +9,7 @@ Maintainer / coding-agent guide for **this** repo. Consumer overview: [`README.m
 | Item | Detail |
 | ---- | ------ |
 | Role | Personal Cursor / Agent Skills library (markdown skills at repo root) |
-| Skills today | `async/`, `triage-board/`, `writing-python/` — each is `<dir>/SKILL.md` |
+| Skills today | `async/`, `triage-board/`, `writing-python/`, `pr-screenshots/` — each is `<dir>/SKILL.md` |
 | Toolchain | Validator lives in [`danielnachumdev/actions`](https://github.com/danielnachumdev/actions) (`scripts/validate_skills.*` + `validate-skills.yml`) |
 | CI | Thin `.github/workflows/ci.yml` → actions hygiene + reusable validate-skills |
 | Issue templates | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) — feature request (Background / Motivation / Requirements / AC); bug report (Description / Steps to reproduce / Expected / Actual / Environment) |
@@ -31,6 +31,11 @@ Maintainer / coding-agent guide for **this** repo. Consumer overview: [`README.m
 │   ├── scripts/            # example board: serve.py + index.html
 │   └── references/         # write-up + fabricated examples/ (for the AI)
 ├── writing-python/SKILL.md
+├── pr-screenshots/
+│   ├── SKILL.md
+│   ├── scripts/            # pr-screenshots CLI + Python package
+│   ├── references/         # profile schema
+│   └── tests/              # profile and attach checks
 ├── README.md
 └── AGENTS.md
 ```
