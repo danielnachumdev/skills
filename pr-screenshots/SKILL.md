@@ -23,25 +23,26 @@ Any PR that changes SPA appearance or interaction needs Proof screenshots
 of **those changed surfaces only**, in light and dark. Do this while opening
 or finishing the PR. Skip only when there is no UI delta.
 
-When the change is visual versus `main`, capture **before** (merge-base) and
-**after** (the PR branch) of the same surfaces. Label captions `Before — …`
-and `After — …`.
+Finish Proof in this order. Do not stop after `attach`.
 
-Attach into the PR **description** Proof section with the skill `attach`
-command (`gh pr edit --attach`). Never use `gh pr comment --attach` for
-Proof screenshots.
-
-Prefer a Proof table, with Before in the left column and After in the right
-column. Use one row per surface, theme, and layout. When a surface is new
-and has no before shot, put `—` in the Before cell.
+1. Capture **before** (merge-base) and **after** (the PR branch) of the same
+   changed surfaces, in light and dark. Label captions `Before — …` and
+   `After — …`.
+2. Attach those screenshots into the PR **description** Proof section with
+   the skill `attach` command (`gh pr edit --attach`). Never use
+   `gh pr comment --attach` for Proof screenshots.
+3. Rewrite the Proof section into a table with the uploaded
+   `user-attachments` URLs. Before is the left column and After is the
+   right column. Use one row per surface, theme, and layout. When a surface
+   is new and has no before shot, put `—` in the Before cell.
 
 | Before | After |
 | --- | --- |
 | ![Before — settings light](before-url) | ![After — settings light](after-url) |
 | — | ![After — onboarding light](after-url) |
 
-`attach` writes one image per line. After it finishes, rewrite the Proof
-section into this table with the uploaded `user-attachments` URLs.
+`attach` writes one image per line. That stack is not the finished Proof
+section.
 
 ## CLI
 
@@ -54,6 +55,9 @@ $SKILL proof /tmp/pr-proof --shots task-detail
 $SKILL proof /tmp/pr-proof --shots task-detail --click "Edit"
 $SKILL attach <PR> --manifest /tmp/pr-proof/manifest.txt
 ```
+
+After `attach`, rewrite the Proof section into the table from the order
+above.
 
 Use `.claude/skills/pr-screenshots/scripts/pr-screenshots` when that tree is
 the one installed. The profile is `pr-screenshots.yaml` at the repo root, or

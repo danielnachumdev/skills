@@ -20,7 +20,7 @@ $SKILL attach 12 --manifest /tmp/pr-proof/manifest.txt
 
 `.claude/skills/pr-screenshots/scripts/pr-screenshots` is the same CLI.
 
-Capture only the surfaces the current PR changes. Proof writes `before-` / `after-` files and `manifest.txt`. Attach uses `gh pr edit --attach` into the PR body. Do not use `gh pr comment --attach` for Proof.
+Capture only the surfaces the current PR changes. Proof writes `before-` / `after-` files and `manifest.txt`. Attach uses `gh pr edit --attach` into the PR body. Do not use `gh pr comment --attach` for Proof. Finish the Proof layout with the order in `SKILL.md`.
 
 ## Top-level keys
 
