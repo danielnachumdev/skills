@@ -1,0 +1,81 @@
+---
+name: pr-screenshots
+description: >-
+  Capture PII-safe light and dark UI PR Proof screenshots from a repo-local
+  pr-screenshots.yaml profile, then attach them to the pull request body.
+  Use when a PR changes a SPA surface, when Proof screenshots are required,
+  or when asked for before/after UI captures.
+---
+
+# PR screenshots
+
+Shared engine for UI PR Proof. The repo keeps a small profile and its own
+seed or serve adapters. This skill owns capture, isolated demo stacks,
+before/after proof, and attach.
+
+Read [`references/profile.md`](references/profile.md) before writing or
+changing a profile. Run `capa install` so the CLI is present. Do not copy
+the engine into the consumer repo.
+
+## When to use
+
+Any PR that changes SPA appearance or interaction needs Proof screenshots
+of **those changed surfaces only**, in light and dark. Do this while opening
+or finishing the PR. Skip only when there is no UI delta.
+
+When the change is visual versus `main`, capture **before** (merge-base) and
+**after** (the PR branch) of the same surfaces. Label captions `Before — …`
+and `After — …`.
+
+Attach into the PR **description** Proof section with the skill `attach`
+command (`gh pr edit --attach`). Never use `gh pr comment --attach` for
+Proof screenshots.
+
+## CLI
+
+After `capa install`, from the consumer repo root:
+
+```bash
+SKILL=.cursor/skills/pr-screenshots/scripts/pr-screenshots
+$SKILL list-shots
+$SKILL proof /tmp/pr-proof --shots task-detail
+$SKILL proof /tmp/pr-proof --shots task-detail --click "Edit"
+$SKILL attach <PR> --manifest /tmp/pr-proof/manifest.txt
+```
+
+Use `.claude/skills/pr-screenshots/scripts/pr-screenshots` when that tree is
+the one installed. The profile is `pr-screenshots.yaml` at the repo root, or
+`scripts/pr-screenshots.yaml`.
+
+After-only capture, when a stack should stay up:
+
+```bash
+$SKILL demo up
+$SKILL capture /tmp/pr-shots --shots tasks
+$SKILL demo down
+```
+
+`--shots` is required. `--extra name:/path` covers a route that is not in
+the catalog yet. A new route that lands on `main` gets a permanent profile
+entry in the same PR.
+
+CLI flags override the profile: `--themes`, `--locale`, `--layout`,
+`--layouts`, `--viewport`, `--web-url`, `--api-url`, `--state`.
+
+## Safety
+
+- Dummy data only (`*@example.com`, fictional names, documentation IPs).
+- Never point the stack at prod, a shared operator database, or a real home.
+- Screenshots stay under `/tmp`. Do not commit PNGs that contain private data.
+- `demo up` and `proof` pick free ports and a throwaway data directory.
+
+## Consumer repo
+
+Keep:
+
+- `pr-screenshots.yaml` — urls, auth, theme, shots, and the local stack
+- product seed and serve adapters referenced by that profile
+- an AGENTS.md pointer to this skill and the profile
+
+Delete copied screenshot engines. The repo depends on `capa install` for
+this skill.
