@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 from pr_screenshots.agent_browser import AgentBrowser
+from pr_screenshots.crop import Crop
 from pr_screenshots.http_check import HttpCheck
 from pr_screenshots.profile import Profile
 from pr_screenshots.sqlite_prepare import SqlitePrepare
@@ -171,7 +172,7 @@ class Capture:
         return str(self.auth.get(f"{kind}_default") or "")
 
     def _themes(self) -> list:
-        raw = self.args.themes or self.theme.get("default") or ["light", "dark"]
+        raw = self.args.themes or self._default_themes()
         if isinstance(raw, str):
             raw = [raw]
         raw = " ".join(str(item) for item in raw).replace(",", " ").split()
@@ -182,6 +183,12 @@ class Capture:
             if bad:
                 raise SystemExit(f"unknown theme {bad[0]}")
         return themes
+
+    def _default_themes(self) -> list:
+        declared = self.theme.get("default") or ["light"]
+        if isinstance(declared, str):
+            return [declared]
+        return [str(declared[0])]
 
     def _set_theme(self, theme: str) -> None:
         self._apply_guest(theme)
@@ -308,6 +315,7 @@ class Capture:
         mode = spec.get("capture") or self._default_capture(path)
         args = ["screenshot", str(dest)] if mode == "viewport" else ["screenshot", "--full", str(dest)]
         self.browser.run(args)
+        Crop().apply_text(dest, getattr(self.args, "crop", "") or "")
         print(f"wrote {dest}")
 
     def _default_capture(self, path: str) -> str:

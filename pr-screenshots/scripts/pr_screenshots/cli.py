@@ -7,6 +7,8 @@ from pathlib import Path
 
 from pr_screenshots.attach import Attach
 from pr_screenshots.capture import Capture
+from pr_screenshots.crop import Crop
+from pr_screenshots.crop_spec import CropSpec
 from pr_screenshots.demo_stack import DemoStack
 from pr_screenshots.profile import Profile
 from pr_screenshots.proof import ProofRun
@@ -21,6 +23,9 @@ class Cli:
         if args.command == "attach":
             attach = Attach()
             attach.run(args.pr, attach.specs_from(args.manifest, args.images))
+            return
+        if args.command == "crop":
+            self._crop(args)
             return
         root = self._root(Path(args.root))
         profile = Profile.load(root, args.profile)
@@ -76,6 +81,7 @@ class Cli:
         self._demo_parser(sub)
         self._proof_parser(sub)
         self._attach_parser(sub)
+        self._crop_parser(sub)
         return parser
 
     def _capture_parser(self, sub) -> None:
@@ -93,6 +99,7 @@ class Cli:
         capture.add_argument("--web-url", default="")
         capture.add_argument("--api-url", default="")
         capture.add_argument("--state", default="")
+        capture.add_argument("--crop", default="")
 
     def _demo_parser(self, sub) -> None:
         demo = sub.add_parser("demo")
@@ -108,7 +115,7 @@ class Cli:
         proof.add_argument("--shots", required=True)
         proof.add_argument("--before-shots", default="")
         proof.add_argument("--before", default="")
-        proof.add_argument("--themes", default="light,dark")
+        proof.add_argument("--themes", default="")
         proof.add_argument("--locale", default="en")
         proof.add_argument("--layouts", default="")
         proof.add_argument("--extra", action="append", default=[])
@@ -118,12 +125,32 @@ class Cli:
         proof.add_argument("--before-fill", action="append", default=[])
         proof.add_argument("--keep", action="store_true")
         proof.add_argument("--attach", default="")
+        proof.add_argument("--crop", default="")
 
     def _attach_parser(self, sub) -> None:
         attach = sub.add_parser("attach")
         attach.add_argument("pr")
         attach.add_argument("images", nargs="*")
         attach.add_argument("--manifest", default="")
+
+    def _crop_parser(self, sub) -> None:
+        crop = sub.add_parser("crop")
+        crop.add_argument("images", nargs="*")
+        crop.add_argument("--region", default="")
+        crop.add_argument("--box", default="")
+        crop.add_argument("--pad", type=int, default=0)
+        crop.add_argument("--out", default="")
+        crop.add_argument("--list-regions", action="store_true")
+
+    def _crop(self, args) -> None:
+        if args.list_regions:
+            print("\n".join(CropSpec.region_names()))
+            return
+        if bool(args.region) == bool(args.box):
+            raise SystemExit("crop needs exactly one of --region or --box")
+        if not args.images:
+            raise SystemExit("crop needs at least one PNG")
+        Crop().run(args.images, args.region or args.box, args.pad, args.out)
 
     def _steps(self, argv: list, flags: dict) -> list:
         steps = []
