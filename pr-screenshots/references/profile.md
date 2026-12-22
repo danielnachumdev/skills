@@ -128,6 +128,6 @@ Relative command paths resolve in the revision being served, then in the feature
 
 ## CLI overrides
 
-`--web-url`, `--api-url`, `--state`, `--themes`, `--locale`, `--layout`, `--viewport`, `--shots`, `--crop`, and the env names declared in the profile override the file. Profile values are the defaults.
+`--web-url`, `--api-url`, `--state`, `--themes`, `--locale`, `--layout`, `--viewport`, `--shots`, `--crop`, and the env names declared in the profile override the file. Profile values are the defaults. Proof uses one theme unless `--themes` asks for more. Capture both light and dark only when the visual change depends on theme.
 
 After capture, crop a PNG with `pr-screenshots crop IMAGE --region top` or `--box x,y,w,h`. Crop does not need the demo stack or a profile.

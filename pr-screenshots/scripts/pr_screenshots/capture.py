@@ -172,7 +172,7 @@ class Capture:
         return str(self.auth.get(f"{kind}_default") or "")
 
     def _themes(self) -> list:
-        raw = self.args.themes or self.theme.get("default") or ["light", "dark"]
+        raw = self.args.themes or self._default_themes()
         if isinstance(raw, str):
             raw = [raw]
         raw = " ".join(str(item) for item in raw).replace(",", " ").split()
@@ -183,6 +183,12 @@ class Capture:
             if bad:
                 raise SystemExit(f"unknown theme {bad[0]}")
         return themes
+
+    def _default_themes(self) -> list:
+        declared = self.theme.get("default") or ["light"]
+        if isinstance(declared, str):
+            return [declared]
+        return [str(declared[0])]
 
     def _set_theme(self, theme: str) -> None:
         self._apply_guest(theme)

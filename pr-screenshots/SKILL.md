@@ -1,7 +1,7 @@
 ---
 name: pr-screenshots
 description: >-
-  Capture PII-safe light and dark UI PR Proof screenshots from a repo-local
+  Capture PII-safe UI PR Proof screenshots from a repo-local
   pr-screenshots.yaml profile, then attach them to the pull request body.
   Use when a PR changes a SPA surface, when Proof screenshots are required,
   or when asked for before/after UI captures.
@@ -20,14 +20,17 @@ the engine into the consumer repo.
 ## When to use
 
 Any PR that changes SPA appearance or interaction needs Proof screenshots
-of **those changed surfaces only**, in light and dark. Do this while opening
-or finishing the PR. Skip only when there is no UI delta.
+of **those changed surfaces only**. Do this while opening or finishing the
+PR. Skip only when there is no UI delta.
+
+One theme is enough for ordinary visual Proof. Capture both light and dark
+only when the change is theme-specific, such as colors, contrast, or a
+dark-mode layout bug. Pass `--themes light dark` in that case.
 
 Finish Proof in this order. Do not stop after `attach`.
 
 1. Capture **before** (merge-base) and **after** (the PR branch) of the same
-   changed surfaces, in light and dark. Label captions `Before — …` and
-   `After — …`.
+   changed surfaces. Label captions `Before — …` and `After — …`.
 2. Attach those screenshots into the PR **description** Proof section with
    the skill `attach` command (`gh pr edit --attach`). Never use
    `gh pr comment --attach` for Proof screenshots.

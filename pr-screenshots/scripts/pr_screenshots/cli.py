@@ -115,7 +115,7 @@ class Cli:
         proof.add_argument("--shots", required=True)
         proof.add_argument("--before-shots", default="")
         proof.add_argument("--before", default="")
-        proof.add_argument("--themes", default="light,dark")
+        proof.add_argument("--themes", default="")
         proof.add_argument("--locale", default="en")
         proof.add_argument("--layouts", default="")
         proof.add_argument("--extra", action="append", default=[])

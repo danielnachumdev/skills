@@ -87,7 +87,13 @@ class ProofRun:
 
     def _themes(self) -> list:
         raw = self.args.themes.replace(",", " ")
-        return [item for item in raw.split() if item]
+        themes = [item for item in raw.split() if item]
+        if themes:
+            return themes
+        declared = self.profile.section("theme").get("default") or ["light"]
+        if isinstance(declared, str):
+            return [declared]
+        return [str(declared[0])]
 
     def _layouts(self) -> list:
         raw = self.args.layouts
