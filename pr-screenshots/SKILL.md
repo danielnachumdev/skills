@@ -75,8 +75,24 @@ $SKILL demo down
 the catalog yet. A new route that lands on `main` gets a permanent profile
 entry in the same PR.
 
+Capture and Proof write full-page PNGs by default. After looking at those
+images, crop the changed region in place. The demo stack can already be
+down. Crop each before or after file on its own.
+
+```bash
+$SKILL crop /tmp/pr-proof/after-settings-light.png --region top
+$SKILL crop /tmp/pr-proof/after-settings-light.png --box 80,360,1280,420 --pad 16
+$SKILL crop --list-regions
+```
+
+`--box` is `x,y,w,h` in pixels. A `%` suffix is relative to the image size.
+`--region` aliases include `top`, `bottom`, `left`, `right`, `center`,
+`top-half`, `bottom-half`, `top-third`, `middle`, and `bottom-third`.
+Pass `--crop` to `capture` or `proof` only when the region is already known.
+That applies the same spec to every shot in the run.
+
 CLI flags override the profile: `--themes`, `--locale`, `--layout`,
-`--layouts`, `--viewport`, `--web-url`, `--api-url`, `--state`.
+`--layouts`, `--viewport`, `--web-url`, `--api-url`, `--state`, `--crop`.
 
 ## Safety
 

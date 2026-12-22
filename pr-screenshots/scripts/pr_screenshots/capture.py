@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 from pr_screenshots.agent_browser import AgentBrowser
+from pr_screenshots.crop import Crop
 from pr_screenshots.http_check import HttpCheck
 from pr_screenshots.profile import Profile
 from pr_screenshots.sqlite_prepare import SqlitePrepare
@@ -308,6 +309,7 @@ class Capture:
         mode = spec.get("capture") or self._default_capture(path)
         args = ["screenshot", str(dest)] if mode == "viewport" else ["screenshot", "--full", str(dest)]
         self.browser.run(args)
+        Crop().apply_text(dest, getattr(self.args, "crop", "") or "")
         print(f"wrote {dest}")
 
     def _default_capture(self, path: str) -> str:

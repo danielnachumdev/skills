@@ -81,6 +81,8 @@ class ProofRun:
             command.extend(["--extra", extra])
         for kind, value in steps:
             command.extend([f"--{kind}", value])
+        if getattr(self.args, "crop", ""):
+            command.extend(["--crop", self.args.crop])
         return command
 
     def _themes(self) -> list:
